@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1d78">
+<meta name="description" content="e-Kad Kemajuan Murid (PBD) SJK(T) Desa Cempaka, Nilai">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="e-Kad PBD">
+<title>e-Kad Kemajuan Murid · SJKT Desa Cempaka</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1b1d78; --navy-2:#2b2fb0; --navy-ink:#11124d;
+  --yellow:#ffe23d; --yellow-d:#f1c400; --red:#e3262b;
+  --ink:#1a1b2e; --muted:#5f6280; --line:#e7e3d6; --bg:#f6f3ea; --card:#ffffff;
+  --tp1:#d9443f; --tp2:#ec7f2f; --tp3:#e6b30d; --tp4:#2f9a5a; --tp5:#2378c4; --tp6:#4a2fb0;
+  --r:18px; --shadow:0 1px 2px rgba(17,18,77,.06),0 8px 28px rgba(17,18,77,.08);
+  --font:'Plus Jakarta Sans','Mukta Malar','Noto Sans Tamil',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+html[lang="ta"]{--font:'Mukta Malar','Noto Sans Tamil','Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+html[lang="ta"] body{line-height:1.6}
+button,input,select{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.top-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.top .logo-s{width:42px;height:42px;border-radius:50%;background:#fff;padding:3px;flex:none;object-fit:contain}
+.brand{min-width:0;flex:1}
+.brand b{display:block;font-size:15px;font-weight:700;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{display:block;font-size:12.5px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px;flex:none}
+.lang button{border:0;background:transparent;color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;min-width:44px}
+.lang button[aria-pressed="true"]{background:var(--yellow);color:var(--navy-ink)}
+.stripe{height:5px;background:linear-gradient(90deg,var(--yellow) 0 62%,#fff 62% 66%,var(--red) 66% 100%)}
+
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+
+/* ---------- Login ---------- */
+.login-wrap{max-width:460px;margin:0 auto}
+.hero{position:relative;overflow:hidden;border-radius:var(--r) var(--r) 0 0;background:var(--navy);color:#fff;padding:26px 22px 64px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(166deg,transparent 0 72%,var(--yellow) 72% 100%);opacity:.95}
+.hero svg.steps{position:absolute;right:-6px;bottom:0;width:62%;height:auto;opacity:.9}
+.hero > *{position:relative}
+.hero h1{margin:6px 0 2px;font-size:24px;line-height:1.25;font-weight:800;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+html[lang="ta"] .hero h1{font-size:22px}
+.hero p{margin:0;font-weight:600;font-size:14px;opacity:.9}
+.hero .pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700;letter-spacing:.3px;margin-bottom:6px}
+.logo-big{width:112px;height:112px;margin:-56px auto 0;border-radius:50%;background:#fff;padding:8px;box-shadow:0 6px 24px rgba(17,18,77,.22);position:relative;z-index:2;object-fit:contain}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+.login-card{border-radius:0 0 var(--r) var(--r);padding:10px 22px 24px}
+.login-card h2{font-size:19px;margin:12px 0 4px;text-align:center}
+.lead{color:var(--muted);font-size:14px;margin:0 0 18px;text-align:center}
+label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.inp{position:relative}
+.inp input{width:100%;border:1.5px solid var(--line);background:#fcfbf7;border-radius:12px;padding:13px 14px;font-size:18px;font-weight:600;letter-spacing:.6px;outline:none;transition:border-color .15s,box-shadow .15s}
+.inp input:focus{border-color:var(--navy-2);box-shadow:0 0 0 4px rgba(43,47,176,.14);background:#fff}
+.inp input::placeholder{color:#a9abbf;font-weight:500;letter-spacing:0}
+.inp .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;padding:8px;border-radius:8px;cursor:pointer;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.chk{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-size:14px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:15.5px;cursor:pointer;transition:transform .05s,filter .15s;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--navy);color:#fff;width:100%;margin-top:16px;box-shadow:0 4px 0 var(--navy-ink)}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-primary[disabled]{opacity:.7;cursor:progress}
+.btn-y{background:var(--yellow);color:var(--navy-ink)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn-sm{padding:9px 13px;font-size:13.5px;border-radius:10px}
+.err{background:#fdecec;color:#a3191d;border:1px solid #f5c2c3;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:14px;font-weight:600}
+.secure{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px;border-radius:12px;background:#f2f3fc;color:#3a3d76;font-size:12.5px}
+.secure svg{flex:none;margin-top:1px}
+.kids{margin-top:18px}
+.kids h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 8px}
+.kid{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:8px;background:#fff}
+.kid button.open{flex:1;text-align:left;border:0;background:transparent;font-weight:700;cursor:pointer;padding:6px 0}
+.kid button.open small{display:block;color:var(--muted);font-weight:500}
+.kid button.x{border:0;background:#f4f2ea;border-radius:8px;width:34px;height:34px;cursor:pointer;color:var(--muted);font-size:18px}
+.install-row{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+/* ---------- Report ---------- */
+.rep-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.rep-head h1{margin:0;font-size:22px;line-height:1.25}
+.rep-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+.stu{overflow:hidden}
+.stu-top{background:var(--navy);color:#fff;padding:18px;position:relative;overflow:hidden}
+.stu-top::after{content:"";position:absolute;right:-58px;top:-58px;width:120px;height:120px;background:var(--yellow);transform:rotate(30deg);opacity:.95;border-radius:8px}
+.stu-top > *{position:relative;z-index:1}
+.avatar{width:54px;height:54px;border-radius:14px;background:var(--yellow);color:var(--navy-ink);display:grid;place-items:center;font-weight:800;font-size:22px;margin-bottom:10px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.stu-top h2{margin:0;font-size:18px;line-height:1.3;word-break:break-word;max-width:100%}
+.stu-top .cls{display:inline-block;margin-top:8px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px}
+dl.meta{margin:0;padding:6px 18px 12px}
+dl.meta div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+dl.meta div:last-child{border-bottom:0}
+dl.meta dt{color:var(--muted)}
+dl.meta dd{margin:0;font-weight:700;text-align:right}
+.overall{padding:18px;margin-top:18px}
+.overall h3,.sec h3{margin:0 0 12px;font-size:15px;letter-spacing:.2px}
+.ov{display:flex;align-items:flex-end;gap:16px}
+.ov-num{font-size:46px;font-weight:800;line-height:1;color:var(--navy)}
+.ov-num small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:6px;letter-spacing:.3px}
+.ov-lvl{display:inline-block;margin-top:10px;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13.5px;color:#fff}
+.bigstairs{flex:1;display:flex;align-items:flex-end;gap:4px;height:86px;position:relative}
+.bigstairs span{flex:1;border-radius:5px 5px 2px 2px;background:#ecebe4;position:relative}
+.bigstairs span.on{background:var(--c)}
+.bigstairs span.here::before{content:"";position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:26px;height:20px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M16 1 1 8l15 7 15-7z' fill='%231b1d78'/%3E%3Cpath d='M7 11v6c0 2 4 4 9 4s9-2 9-4v-6l-9 4z' fill='%231b1d78'/%3E%3Cpath d='M28 9v8' stroke='%23f1c400' stroke-width='2'/%3E%3C/svg%3E")}
+.sec{padding:18px;margin-bottom:18px}
+.subj{list-style:none;margin:0;padding:0}
+.subj li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #f0ede3}
+.subj li:last-child{border-bottom:0}
+.subj .nm b{display:block;font-size:15px;line-height:1.3}
+.subj .nm small{color:var(--muted);font-size:12.5px}
+.stairs{display:flex;align-items:flex-end;gap:3px;height:30px;width:96px}
+.stairs i{flex:1;background:#ecebe4;border-radius:3px 3px 1px 1px}
+.stairs i:nth-child(1){height:22%}.stairs i:nth-child(2){height:36%}.stairs i:nth-child(3){height:50%}.stairs i:nth-child(4){height:66%}.stairs i:nth-child(5){height:82%}.stairs i:nth-child(6){height:100%}
+.stairs i.on{background:var(--c)}
+.tp{display:inline-flex;flex-direction:column;align-items:center;min-width:76px;border-radius:12px;padding:5px 8px;color:#fff;background:var(--c);font-weight:800;line-height:1.15}
+.tp b{font-size:17px}
+.tp small{font-size:11px;font-weight:700;opacity:.95;white-space:nowrap}
+.tp.none{background:#ecebe4;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border-radius:10px;padding:7px 11px;font-weight:700;font-size:13.5px;background:#f4f2ea;border-left:4px solid var(--c)}
+.empty{color:var(--muted);font-size:14px;margin:0}
+.dist{display:grid;gap:8px}
+.dist div{display:grid;grid-template-columns:46px 1fr 28px;align-items:center;gap:10px;font-size:13.5px;font-weight:700}
+.dist .bar{height:14px;border-radius:7px;background:#f0eee6;overflow:hidden}
+.dist .bar i{display:block;height:100%;background:var(--c);border-radius:7px}
+.dist .n{text-align:right;color:var(--muted)}
+.sum{font-size:15px;margin:0 0 8px}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.legend{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.legend li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;font-size:13.5px}
+.legend .tp{min-width:64px}
+.legend p{margin:0;color:#3d3f5c}
+.legend p b{color:var(--ink)}
+.print-only{display:none}
+.updated{color:var(--muted);font-size:12.5px;text-align:center;margin-top:6px}
+
+/* ---------- Guru ---------- */
+.guru{max-width:860px;margin:0 auto}
+.guru .sec p{color:var(--muted);font-size:14px;margin:0 0 12px}
+.drop{display:block;border:2px dashed #cfcbe8;border-radius:14px;padding:18px;text-align:center;background:#fafaff;cursor:pointer;font-weight:700;color:var(--navy)}
+.drop input{display:block;margin:10px auto 0;font-weight:500;color:var(--muted);max-width:100%}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+table.t th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+table.t input{width:100%;min-width:90px;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px}
+.scroll{overflow-x:auto}
+.fld{display:grid;grid-template-columns:1fr 1fr 120px;gap:12px}
+.fld label{font-size:13px;font-weight:700;display:block}
+.fld input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;margin-top:5px}
+.logo-prev{display:flex;gap:14px;align-items:center;margin-top:12px}
+.logo-prev img{width:76px;height:76px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--line);padding:4px}
+.ok{background:#e9f7ef;color:#1d6b3d;border:1px solid #bfe5cd;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin-top:12px}
+.warn{background:#fff7e0;color:#7a5800;border:1px solid #f3dc95;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:12px}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+footer a{color:var(--muted)}
+footer .motto{font-weight:700;color:var(--navy);margin-bottom:4px}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(17,18,77,.45);display:grid;place-items:center;padding:20px;z-index:50}
+.modal .card{max-width:420px;width:100%;padding:22px}
+.modal h3{margin:0 0 10px}
+.modal ol{padding-left:20px;margin:0 0 14px;font-size:14.5px}
+.modal li{margin-bottom:8px}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fade{animation:fd .35s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .fld{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .brand span{display:none}
+  .subj li{grid-template-columns:1fr auto;row-gap:6px}
+  .subj .stairs{grid-column:1;grid-row:2;width:120px;height:22px}
+  .subj .tp{grid-column:2;grid-row:1 / span 2}
+  .ov-num{font-size:40px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:11.5pt}
+  .top,footer,.actions,.no-print,.updated{display:none!important}
+  main{padding:0;max-width:none}
+  .print-only{display:block}
+  .card{box-shadow:none;border:1px solid #d9d6cc}
+  .fade{animation:none}
+  .grid{display:block}
+  .grid > div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .grid > div:first-child .overall{margin-top:0}
+  .stu-top{padding:12px}.avatar{display:none}
+  dl.meta{padding:2px 14px 6px}dl.meta div{padding:5px 0}
+  .subj{columns:2;column-gap:22px}.subj li{break-inside:avoid}
+  .legend{grid-template-columns:1fr 1fr;gap:8px 16px}.legend li{font-size:9.5pt}
+  .two{grid-template-columns:1fr 1fr;gap:12px}
+  .sec,.overall{break-inside:avoid;margin-bottom:12px;padding:12px}
+  .stu-top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tp,.stairs i.on,.bigstairs span.on,.dist .bar i,.ov-lvl,.avatar,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .subj li{padding:6px 2px}
+  .ph{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+  .ph img{width:64px;height:64px}
+  .ph b{font-size:15pt;display:block}
+  .sig{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px}
+  .sig div{border-top:1px solid #333;padding-top:6px;font-size:10pt;text-align:center}
+  .rep-head{margin-bottom:8px}
+}
+
+/* ---------- v2: pengesahan, admin ---------- */
+.inp select,.inp textarea{width:100%;border:1.5px solid var(--line);background:#fcfbf7;border-radius:12px;padding:12px 14px;font-size:16px;font-weight:600;outline:none}
+.inp textarea{min-height:84px;resize:vertical;font-weight:500;font-size:15px}
+.inp select:focus,.inp textarea:focus{border-color:var(--navy-2);box-shadow:0 0 0 4px rgba(43,47,176,.14);background:#fff}
+.inp input.sm{font-size:16px;letter-spacing:0}
+.ack{border-top:5px solid var(--yellow);padding:20px;scroll-margin-top:84px}
+.ack h3{display:flex;align-items:center;gap:8px;font-size:17px;margin:0 0 4px}
+.ack .lead{text-align:left;margin-bottom:6px}
+.ack .row2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.ack .chk{align-items:flex-start;background:#f8f7f1;border-radius:12px;padding:12px;margin-top:16px}
+.ack .chk input{margin-top:2px;flex:none}
+.ack .btn-primary{max-width:340px}
+.ack-ok{display:flex;gap:14px;align-items:flex-start;background:#e9f7ef;border:1px solid #bfe5cd;border-radius:14px;padding:14px;color:#1d5e37}
+.ack-ok .ic{width:38px;height:38px;border-radius:50%;background:#2f9a5a;color:#fff;display:grid;place-items:center;flex:none;font-size:20px;font-weight:800}
+.ack-ok b{display:block;font-size:15.5px}
+.ack-ok .btn{margin-top:12px}
+.btn-locked{opacity:.62}
+.sespills{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.sespills button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
+.sespills button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.print-block{display:none}
+.info{background:#eef0fb;color:#2b2f78;border:1px solid #d3d7f3;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+
+.adm-login{max-width:440px;margin:0 auto}
+.adm-login .card{padding:22px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);font-size:14px}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.tile{padding:14px 16px}
+.tile b{display:block;font-size:28px;line-height:1.1;color:var(--navy)}
+.tile span{font-size:12.5px;color:var(--muted);font-weight:700}
+.tile .pc{font-size:13px;color:var(--tp4);font-weight:800;margin-left:4px}
+.prog{height:8px;border-radius:4px;background:#eeece4;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--tp4)}
+.cls-row{display:grid;grid-template-columns:1fr 70px 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ede3;font-size:14px}
+.cls-row:last-child{border:0}
+.cls-row .n{text-align:right;font-weight:800}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;background:#fff}
+.toolbar input{flex:1;min-width:180px}
+.seg{display:flex;background:#f1efe7;border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 11px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.plist{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:1.3fr 1fr 1.4fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:13.5px}
+.prow .who b{display:block;font-size:14px}
+.prow small{color:var(--muted)}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.b-ok{background:#e3f4e9;color:#1d6b3d}.b-no{background:#fdecec;color:#a3191d}.b-view{background:#fff3d6;color:#7a5800}
+.prow .note-t{grid-column:1/-1;background:#f8f7f1;border-radius:8px;padding:6px 10px;color:#3d3f5c}
+.linkbtn{border:0;background:transparent;color:#a3191d;font-weight:700;cursor:pointer;font-size:12.5px;padding:4px}
+.pwbox{max-width:420px}
+.muted{color:var(--muted);font-size:13px}
+@media (max-width:820px){ .tiles{grid-template-columns:repeat(2,1fr)} .prow{grid-template-columns:1fr auto} .prow .pp,.prow .dt{grid-column:1/-1} .ack .row2{grid-template-columns:1fr} }
+@media print{
+  body:not(.acked) main > *{display:none!important}
+  body:not(.acked) .print-block{display:block!important;padding:40px;text-align:center;font-size:14pt}
+  .ack form,.ack .btn,.sespills{display:none!important}
+  .ack{display:none!important}
+  .sig{break-inside:avoid}
+  .ack-ok{background:#fff}
+}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<script id="ekad-config" type="application/json">{"school":{"ms":"SJK(T) Desa Cempaka, Nilai","ta":"டேசா செம்பாகா தமிழ்ப்பள்ளி"},"motto":{"ms":"Pendidikan Cahaya Kehidupan","ta":"கல்வியே வாழ்வின் ஒளி"}}</script>
+<script id="ekad-logo" type="text/plain">data:image/webp;base64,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</script>
+
+<header class="top">
+  <div class="top-in">
+    <img class="logo-s js-logo" alt="Logo sekolah" src="icon-192.png">
+    <div class="brand"><b class="js-school">SJK(T) Desa Cempaka, Nilai</b><span data-i18n="appTitle">e-Kad Kemajuan Murid</span></div>
+    <div class="lang" role="group" aria-label="Bahasa / மொழி">
+      <button type="button" data-lang="ms" aria-pressed="true">BM</button>
+      <button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button>
+    </div>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<main>
+  <!-- ================= LOG MASUK IBU BAPA ================= -->
+  <section id="v-login" class="login-wrap fade">
+    <div class="hero">
+      <svg class="steps" viewBox="0 0 300 120" aria-hidden="true"><path d="M0 120V100h50V80h50V60h50V40h50V20h50V0h50v120z" fill="#fff" opacity=".22"/></svg>
+      <span class="pill" data-i18n="appSub">Pentaksiran Bilik Darjah (PBD)</span>
+      <h1 data-i18n="appTitle">e-Kad Kemajuan Murid</h1>
+      <p class="js-school-alt"></p>
+    </div>
+    <div class="card login-card">
+      <img class="logo-big js-logo" alt="Logo SJK(T) Desa Cempaka" src="icon-192.png">
+      <h2 data-i18n="loginTitle">Log Masuk Ibu Bapa</h2>
+      <p class="lead" data-i18n="loginLead"></p>
+      <form id="f-login" autocomplete="off" novalidate>
+        <label class="f" for="ic" data-i18n="icLabel">No. MyKid</label>
+        <div class="inp"><input id="ic" name="ic" inputmode="numeric" maxlength="14" data-i18n-ph="icPh" autocomplete="off"></div>
+        <label class="f" for="pw" data-i18n="pwLabel">Kata Laluan</label>
+        <div class="inp">
+          <input id="pw" name="pw" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+          <button type="button" class="eye" data-eye="pw" aria-label="Tunjuk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div class="hint" data-i18n="pwHint"></div>
+        <label class="chk"><input type="checkbox" id="remember"><span data-i18n="remember">Ingat di peranti ini</span></label>
+        <div class="err" id="login-err" role="alert" hidden></div>
+        <button class="btn btn-primary" id="btn-login" type="submit"><span data-i18n="loginBtn">Lihat Kad Kemajuan</span></button>
+      </form>
+      <div class="kids" id="kids" hidden>
+        <h3 data-i18n="savedKids">Anak yang disimpan</h3>
+        <div id="kids-list"></div>
+      </div>
+      <div class="install-row">
+        <button class="btn btn-y btn-sm js-install" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-i18n="install">Pasang Aplikasi</span></button>
+        <a class="btn btn-ghost btn-sm js-openfull" target="_blank" rel="noopener" hidden><span data-i18n="openFull">Buka dalam tetingkap penuh</span></a>
+      </div>
+      <div class="secure"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="secure"></span></div>
+    </div>
+    <p class="updated js-updated"></p>
+  </section>
+
+  <!-- ================= KAD KEMAJUAN ================= -->
+  <section id="v-report" hidden></section>
+
+  <!-- ================= ADMIN ================= -->
+  <section id="v-admin" hidden></section>
+</main>
+<div class="print-block" data-i18n="printNeedAck"></div>
+
+<footer>
+  <div class="motto js-motto"></div>
+  <div>© <span class="js-year">2026</span> <span class="js-school">SJK(T) Desa Cempaka, Nilai</span> · <a href="#admin" data-i18n="adminLink">Admin</a></div>
+</footer>
+
+<div class="modal" id="m-install" hidden>
+  <div class="card">
+    <h3 data-i18n="installTitle">Pasang di telefon</h3>
+    <ol><li data-i18n="installAndroid"></li><li data-i18n="installIos"></li></ol>
+    <button class="btn btn-primary" type="button" id="m-close" data-i18n="close">Tutup</button>
+  </div>
+</div>
+<noscript><p style="text-align:center;padding:20px">Sila aktifkan JavaScript. / JavaScript-ஐ இயக்கவும்.</p></noscript>
+
+<script>
+(() => {
+'use strict';
+/* ============================ Kamus / அகராதி ============================ */
+const T = {
+ms:{
+ appTitle:'e-Kad Kemajuan Murid', appSub:'Pentaksiran Bilik Darjah (PBD)',
+ loginTitle:'Log Masuk Ibu Bapa', loginLead:'Masukkan nombor MyKid anak anda untuk melihat kad kemajuan.',
+ icLabel:'No. MyKid / Kad Pengenalan Murid', icPh:'cth. 190101-05-1234', pwLabel:'Kata Laluan',
+ pwHint:'Kata laluan ialah 4 angka terakhir No. MyKid murid.', remember:'Ingat di peranti ini',
+ loginBtn:'Lihat Kad Kemajuan', checking:'Menyemak…',
+ errEmpty:'Sila isi No. MyKid dan kata laluan.', errIc:'No. MyKid mesti 12 digit.', errPw:'Kata laluan mesti 4 angka.',
+ errWrong:'No. MyKid atau kata laluan tidak sepadan. Sila semak dan cuba lagi.',
+ errLock:'Terlalu banyak cubaan. Cuba semula dalam {s} saat.',
+ errNet:'Tiada sambungan internet. Sila semak sambungan dan cuba lagi.',
+ errServer:'Pelayan tidak dapat dihubungi. Sila cuba sebentar lagi.',
+ errNoApi:'Portal belum disambungkan ke pangkalan data. Sila hubungi pentadbir sekolah.',
+ savedKids:'Anak yang disimpan', secure:'Hanya ibu bapa yang mempunyai No. MyKid murid boleh melihat keputusan. Data disimpan dalam pangkalan data sekolah.',
+ install:'Pasang Aplikasi', installTitle:'Pasang di telefon',
+ installAndroid:'Android (Chrome): tekan menu ⋮ di penjuru kanan atas, kemudian pilih “Pasang aplikasi” atau “Tambah ke skrin utama”.',
+ installIos:'iPhone (Safari): tekan butang Kongsi, kemudian pilih “Tambah ke Skrin Utama”.',
+ openFull:'Buka dalam tetingkap penuh', close:'Tutup', remove:'Buang',
+ name:'Nama', ic:'No. MyKid', cls:'Kelas', gender:'Jantina', session:'Sesi', male:'Lelaki', female:'Perempuan', year:'Tahun',
+ overall:'Tahap Keseluruhan', avgTP:'PURATA TP', subjects:'Tahap Penguasaan Mata Pelajaran', subjCount:'{n} mata pelajaran',
+ strengths:'Kekuatan', focus:'Perlu Bimbingan',
+ noFocus:'Tiada — semua mata pelajaran berada pada TP4 ke atas. Syabas!', noStrength:'Teruskan usaha untuk mencapai TP5 dan TP6.',
+ summary:'Rumusan', distTitle:'Taburan Tahap Penguasaan', legend:'Maksud Tahap Penguasaan (TP)',
+ print:'Cetak / Simpan PDF', printLocked:'Cetak (sahkan dahulu)', logout:'Log Keluar', noData:'Tiada data', updated:'Dikemas kini',
+ sigTeacher:'Tandatangan Guru Kelas',
+ autoNote:'Rumusan ini dijana secara automatik berdasarkan tahap penguasaan. Sila hubungi guru kelas untuk perbincangan lanjut.',
+ sum6:'Prestasi cemerlang! {n} menguasai hampir semua mata pelajaran pada tahap tertinggi. Teruskan galakan dan pujian di rumah.',
+ sum5:'Prestasi sangat baik. {n} melaksanakan kemahiran secara sistematik dan konsisten. Galakkan {n} terus mencabar diri ke tahap cemerlang.',
+ sum4:'Prestasi baik. {n} melaksanakan kemahiran mengikut prosedur dengan baik. Sokongan tambahan pada mata pelajaran yang ditandakan akan membantu.',
+ sum3:'Prestasi memuaskan. {n} boleh menggunakan pengetahuan yang dipelajari. Bimbingan berterusan di rumah dan di sekolah akan membantu {n} meningkat.',
+ sum2:'{n} memerlukan bimbingan yang lebih rapi. Sila berhubung dengan guru kelas untuk merancang sokongan bersama.',
+ ackTitle:'Pengesahan Ibu Bapa / Penjaga',
+ ackLead:'Sila sahkan bahawa anda telah melihat laporan ini. Butang cetak akan dibuka selepas pengesahan dibuat.',
+ ackName:'Nama ibu bapa / penjaga', ackRel:'Hubungan', relBAPA:'Bapa', relIBU:'Ibu', relPENJAGA:'Penjaga', choose:'— Pilih —',
+ ackPhone:'No. telefon (pilihan)', ackNote:'Ulasan untuk guru (pilihan)',
+ ackConfirm:'Saya mengesahkan bahawa saya telah melihat dan memahami laporan kemajuan anak saya.',
+ ackBtn:'Hantar Pengesahan', ackSending:'Menghantar…', ackDone:'Pengesahan diterima',
+ ackOn:'Disahkan oleh {name} ({rel}) pada {d}.', ackNowPrint:'Anda kini boleh mencetak atau menyimpan laporan ini sebagai PDF.',
+ ackErrName:'Sila isi nama ibu bapa / penjaga.', ackErrRel:'Sila pilih hubungan.', ackErrConfirm:'Sila tandakan kotak pengesahan.',
+ printNeedAck:'Sila buat Pengesahan Ibu Bapa / Penjaga di bahagian bawah kad kemajuan sebelum mencetak.',
+ ackPrintLine:'Disahkan secara dalam talian oleh ibu bapa / penjaga',
+ adminLink:'Admin', aTitle:'Panel Admin Pentaksiran', aLoginLead:'Log masuk untuk mengurus data PBD, logo dan pengesahan ibu bapa.',
+ aId:'ID Admin', aPw:'Kata laluan admin', aLoginBtn:'Log Masuk Admin', aErrWrong:'ID atau kata laluan admin salah.',
+ aErrAuth:'Sesi admin telah tamat. Sila log masuk semula.', aLogout:'Log Keluar', back:'Kembali',
+ tabAck:'Pengesahan Ibu Bapa', tabData:'Data PBD', tabLogo:'Logo & Tetapan', tabPw:'Kata Laluan',
+ stTotal:'Jumlah murid', stAck:'Sudah disahkan', stNo:'Belum disahkan', stViewed:'Sudah dilihat',
+ byClass:'Pengesahan mengikut kelas', listTitle:'Senarai murid', fAll:'Semua', fAck:'Disahkan', fNo:'Belum',
+ search:'Cari nama murid / penjaga…', allClasses:'Semua kelas', exportCsv:'Eksport CSV', refresh:'Muat semula', openSheet:'Buka Google Sheet',
+ statusAck:'Disahkan', statusView:'Dilihat, belum sah', statusNone:'Belum dilihat', views:'{n}× dilihat', none:'Tiada rekod.',
+ resetAck:'Padam pengesahan', resetSure:'Tekan sekali lagi untuk padam', loading:'Memuatkan…',
+ noSession:'Tiada data murid lagi. Muat naik fail PBD di tab “Data PBD”.',
+ dLead:'Pilih fail .xls daripada sistem PBD (satu fail bagi setiap kelas). Data bagi sesi yang dipilih akan diganti; data sesi lain dan rekod pengesahan tidak terjejas.',
+ dSes:'Sesi (tahun)', dPick:'Pilih fail .xls / .xlsx', dUpload:'Simpan ke pangkalan data', dUploading:'Menyimpan…',
+ dDone:'Berjaya! {n} rekod murid bagi sesi {s} telah disimpan. Ibu bapa boleh melihatnya serta-merta.',
+ colFile:'Fail', colClsMs:'Kelas (BM)', colClsTa:'Kelas (Tamil)', colN:'Murid', colSubj:'Mata pelajaran',
+ gTotal:'Jumlah: {n} murid daripada {c} kelas.', gDup:'Amaran: No. MyKid berulang — {x}. Rekod terakhir digunakan.', gBad:'Tidak dapat membaca fail: {x}', gNoIc:'{n} baris tanpa No. MyKid diabaikan.',
+ lLogo:'Logo sekolah', lLogoLead:'Logo baharu dipaparkan kepada semua pengguna serta-merta.', lPick:'Pilih imej logo', lSaveLogo:'Simpan logo',
+ lIcons:'Ikon aplikasi di skrin utama telefon hanya berubah selepas fail ikon dimuat naik semula ke tempat hosting (GitHub).', lDlIcons:'Muat turun ikon aplikasi',
+ lSettings:'Tetapan laporan', lTitleMs:'Tajuk laporan (BM)', lTitleTa:'Tajuk laporan (Tamil)', lSession:'Sesi semasa', lSave:'Simpan tetapan', saved:'Disimpan.',
+ pLead:'Tukar kata laluan admin. Gunakan sekurang-kurangnya 8 aksara.', pCur:'Kata laluan semasa', pNew:'Kata laluan baharu', pNew2:'Ulang kata laluan baharu',
+ pBtn:'Tukar Kata Laluan', pDone:'Kata laluan berjaya ditukar. Gunakan kata laluan baharu pada log masuk seterusnya.',
+ pErrMatch:'Kata laluan baharu tidak sepadan.', pErrShort:'Kata laluan baharu mesti sekurang-kurangnya 8 aksara.', pErrOld:'Kata laluan semasa salah.',
+ errLogo:'Imej logo tidak sah atau terlalu besar.', errGeneric:'Ralat: {x}'
+},
+ta:{
+ appTitle:'மாணவர் முன்னேற்ற மின்-அட்டை', appSub:'வகுப்பறை மதிப்பீடு (PBD)',
+ loginTitle:'பெற்றோர் நுழைவு', loginLead:'முன்னேற்ற அட்டையைக் காண உங்கள் பிள்ளையின் MyKid எண்ணை உள்ளிடவும்.',
+ icLabel:'மாணவரின் MyKid / அடையாள அட்டை எண்', icPh:'எ.கா. 190101-05-1234', pwLabel:'கடவுச்சொல்',
+ pwHint:'கடவுச்சொல் என்பது மாணவரின் MyKid எண்ணின் கடைசி 4 இலக்கங்கள்.', remember:'இந்தச் சாதனத்தில் நினைவில் வை',
+ loginBtn:'முன்னேற்ற அட்டையைக் காண்க', checking:'சரிபார்க்கிறது…',
+ errEmpty:'MyKid எண்ணையும் கடவுச்சொல்லையும் உள்ளிடவும்.', errIc:'MyKid எண் 12 இலக்கங்களைக் கொண்டிருக்க வேண்டும்.', errPw:'கடவுச்சொல் 4 இலக்கங்களாக இருக்க வேண்டும்.',
+ errWrong:'MyKid எண் அல்லது கடவுச்சொல் பொருந்தவில்லை. சரிபார்த்து மீண்டும் முயலவும்.',
+ errLock:'அதிகமான முயற்சிகள். {s} வினாடிகளுக்குப் பின் மீண்டும் முயலவும்.',
+ errNet:'இணைய இணைப்பு இல்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.',
+ errServer:'சேவையகத்தை அணுக இயலவில்லை. சிறிது நேரம் கழித்து முயலவும்.',
+ errNoApi:'இத்தளம் இன்னும் தரவுத்தளத்துடன் இணைக்கப்படவில்லை. பள்ளி நிர்வாகியைத் தொடர்பு கொள்ளவும்.',
+ savedKids:'சேமிக்கப்பட்ட பிள்ளைகள்', secure:'மாணவரின் MyKid எண் உள்ள பெற்றோர் மட்டுமே முடிவுகளைக் காண இயலும். தரவு பள்ளியின் தரவுத்தளத்தில் சேமிக்கப்படுகிறது.',
+ install:'செயலியை நிறுவுக', installTitle:'கைப்பேசியில் நிறுவுதல்',
+ installAndroid:'Android (Chrome): மேல் வலது மூலையில் உள்ள ⋮ பட்டியைத் தட்டி, “Install app” அல்லது “Add to Home screen” என்பதைத் தேர்ந்தெடுக்கவும்.',
+ installIos:'iPhone (Safari): பகிர் (Share) பொத்தானைத் தட்டி, “Add to Home Screen” என்பதைத் தேர்ந்தெடுக்கவும்.',
+ openFull:'முழுத் திரையில் திறக்கவும்', close:'மூடுக', remove:'நீக்கு',
+ name:'பெயர்', ic:'MyKid எண்', cls:'வகுப்பு', gender:'பாலினம்', session:'கல்வியாண்டு', male:'ஆண்', female:'பெண்', year:'ஆண்டு',
+ overall:'ஒட்டுமொத்த நிலை', avgTP:'சராசரி TP', subjects:'பாட வாரியான தேர்ச்சி நிலை', subjCount:'{n} பாடங்கள்',
+ strengths:'பலம்', focus:'வழிகாட்டல் தேவை',
+ noFocus:'இல்லை — அனைத்துப் பாடங்களும் TP4 அல்லது அதற்கு மேல். பாராட்டுகள்!', noStrength:'TP5, TP6 நிலைகளை அடையத் தொடர்ந்து முயற்சி செய்யவும்.',
+ summary:'சுருக்கம்', distTitle:'தேர்ச்சி நிலைப் பரவல்', legend:'தேர்ச்சி நிலையின் (TP) பொருள்',
+ print:'அச்சிடு / PDF ஆகச் சேமி', printLocked:'அச்சிடு (முதலில் உறுதிப்படுத்தவும்)', logout:'வெளியேறு', noData:'தரவு இல்லை', updated:'புதுப்பிக்கப்பட்டது',
+ sigTeacher:'வகுப்பாசிரியர் கையொப்பம்',
+ autoNote:'இச்சுருக்கம் தேர்ச்சி நிலைகளின் அடிப்படையில் தானாக உருவாக்கப்பட்டது. மேல் விவரங்களுக்கு வகுப்பாசிரியரைத் தொடர்பு கொள்ளவும்.',
+ sum6:'சிறப்பான அடைவு! {n} பெரும்பாலான பாடங்களில் உயர்ந்த தேர்ச்சி நிலையை அடைந்துள்ளார். வீட்டிலும் தொடர்ந்து பாராட்டி ஊக்குவியுங்கள்.',
+ sum5:'மிக நன்றான அடைவு. {n} திறன்களை முறையாகவும் தொடர்ச்சியாகவும் செயல்படுத்துகிறார். சிறப்பு நிலையை அடைய {n}-ஐ ஊக்குவியுங்கள்.',
+ sum4:'நல்ல அடைவு. {n} திறன்களை முறைப்படி நன்கு செயல்படுத்துகிறார். குறிக்கப்பட்ட பாடங்களில் கூடுதல் ஆதரவு உதவும்.',
+ sum3:'திருப்திகரமான அடைவு. {n} கற்ற அறிவைப் பயன்படுத்த இயலும். வீட்டிலும் பள்ளியிலும் தொடர் வழிகாட்டல் {n} முன்னேற உதவும்.',
+ sum2:'{n}-க்கு மேலும் நெருக்கமான வழிகாட்டல் தேவை. இணைந்து ஆதரவு வழங்க வகுப்பாசிரியரைத் தொடர்பு கொள்ளவும்.',
+ ackTitle:'பெற்றோர் / பாதுகாவலர் உறுதிப்படுத்தல்',
+ ackLead:'இந்த அறிக்கையைப் பார்வையிட்டதை உறுதிப்படுத்தவும். உறுதிப்படுத்திய பின்னரே அச்சிடும் பொத்தான் இயங்கும்.',
+ ackName:'பெற்றோர் / பாதுகாவலர் பெயர்', ackRel:'உறவுமுறை', relBAPA:'தந்தை', relIBU:'தாய்', relPENJAGA:'பாதுகாவலர்', choose:'— தேர்ந்தெடுக்கவும் —',
+ ackPhone:'தொலைபேசி எண் (விருப்பத்தேர்வு)', ackNote:'ஆசிரியருக்கான கருத்து (விருப்பத்தேர்வு)',
+ ackConfirm:'என் பிள்ளையின் முன்னேற்ற அறிக்கையைப் பார்வையிட்டுப் புரிந்துகொண்டேன் என உறுதிப்படுத்துகிறேன்.',
+ ackBtn:'உறுதிப்படுத்தலைச் சமர்ப்பி', ackSending:'அனுப்புகிறது…', ackDone:'உறுதிப்படுத்தல் பெறப்பட்டது',
+ ackOn:'{d} அன்று {name} ({rel}) உறுதிப்படுத்தினார்.', ackNowPrint:'இப்போது இந்த அறிக்கையை அச்சிடலாம் அல்லது PDF ஆகச் சேமிக்கலாம்.',
+ ackErrName:'பெற்றோர் / பாதுகாவலர் பெயரை உள்ளிடவும்.', ackErrRel:'உறவுமுறையைத் தேர்ந்தெடுக்கவும்.', ackErrConfirm:'உறுதிப்படுத்தல் பெட்டியைத் தேர்வு செய்யவும்.',
+ printNeedAck:'அச்சிடும் முன் முன்னேற்ற அட்டையின் கீழ்ப்பகுதியில் பெற்றோர் / பாதுகாவலர் உறுதிப்படுத்தலைச் செய்யவும்.',
+ ackPrintLine:'பெற்றோர் / பாதுகாவலர் இணையவழி உறுதிப்படுத்தல்',
+ adminLink:'நிர்வாகி', aTitle:'மதிப்பீட்டு நிர்வாகிப் பகுதி', aLoginLead:'PBD தரவு, சின்னம், பெற்றோர் உறுதிப்படுத்தல் ஆகியவற்றை நிர்வகிக்க உள்நுழையவும்.',
+ aId:'நிர்வாகி ID', aPw:'நிர்வாகி கடவுச்சொல்', aLoginBtn:'நிர்வாகியாக உள்நுழை', aErrWrong:'நிர்வாகி ID அல்லது கடவுச்சொல் தவறு.',
+ aErrAuth:'நிர்வாகி அமர்வு முடிந்தது. மீண்டும் உள்நுழையவும்.', aLogout:'வெளியேறு', back:'பின் செல்க',
+ tabAck:'பெற்றோர் உறுதிப்படுத்தல்', tabData:'PBD தரவு', tabLogo:'சின்னம் & அமைப்புகள்', tabPw:'கடவுச்சொல்',
+ stTotal:'மொத்த மாணவர்', stAck:'உறுதிப்படுத்தியவை', stNo:'உறுதிப்படுத்தாதவை', stViewed:'பார்வையிட்டவை',
+ byClass:'வகுப்பு வாரியான உறுதிப்படுத்தல்', listTitle:'மாணவர் பட்டியல்', fAll:'அனைத்தும்', fAck:'உறுதி', fNo:'இல்லை',
+ search:'மாணவர் / பாதுகாவலர் பெயரைத் தேடு…', allClasses:'அனைத்து வகுப்புகள்', exportCsv:'CSV ஏற்றுமதி', refresh:'புதுப்பி', openSheet:'Google Sheet திற',
+ statusAck:'உறுதிப்படுத்தப்பட்டது', statusView:'பார்த்தார், உறுதியில்லை', statusNone:'பார்க்கவில்லை', views:'{n} முறை பார்த்தார்', none:'பதிவுகள் இல்லை.',
+ resetAck:'உறுதிப்படுத்தலை நீக்கு', resetSure:'நீக்க மீண்டும் தட்டவும்', loading:'ஏற்றுகிறது…',
+ noSession:'மாணவர் தரவு இன்னும் இல்லை. “PBD தரவு” பகுதியில் PBD கோப்புகளைப் பதிவேற்றவும்.',
+ dLead:'PBD அமைப்பிலிருந்து .xls கோப்புகளைத் (ஒவ்வொரு வகுப்பிற்கும் ஒன்று) தேர்ந்தெடுக்கவும். தேர்ந்தெடுத்த கல்வியாண்டின் தரவு மட்டும் மாற்றப்படும்; பிற ஆண்டுகளின் தரவும் உறுதிப்படுத்தல்களும் பாதிக்கப்படா.',
+ dSes:'கல்வியாண்டு', dPick:'.xls / .xlsx கோப்புகளைத் தேர்ந்தெடுக்கவும்', dUpload:'தரவுத்தளத்தில் சேமி', dUploading:'சேமிக்கிறது…',
+ dDone:'முடிந்தது! {s} கல்வியாண்டிற்கான {n} மாணவர் பதிவுகள் சேமிக்கப்பட்டன. பெற்றோர் உடனே காணலாம்.',
+ colFile:'கோப்பு', colClsMs:'வகுப்பு (மலாய்)', colClsTa:'வகுப்பு (தமிழ்)', colN:'மாணவர்', colSubj:'பாடங்கள்',
+ gTotal:'மொத்தம்: {c} வகுப்புகளில் {n} மாணவர்கள்.', gDup:'எச்சரிக்கை: மீண்டும் வரும் MyKid எண் — {x}. இறுதிப் பதிவு பயன்படுத்தப்பட்டது.', gBad:'கோப்பைப் படிக்க இயலவில்லை: {x}', gNoIc:'MyKid எண் இல்லாத {n} வரிசைகள் தவிர்க்கப்பட்டன.',
+ lLogo:'பள்ளிச் சின்னம்', lLogoLead:'புதிய சின்னம் அனைத்துப் பயனர்களுக்கும் உடனே காட்டப்படும்.', lPick:'சின்னப் படத்தைத் தேர்ந்தெடுக்கவும்', lSaveLogo:'சின்னத்தைச் சேமி',
+ lIcons:'கைப்பேசி முகப்புத் திரையிலுள்ள செயலி உருவம், உருவக் கோப்புகளை மீண்டும் (GitHub-இல்) பதிவேற்றிய பின்னரே மாறும்.', lDlIcons:'செயலி உருவங்களைப் பதிவிறக்கு',
+ lSettings:'அறிக்கை அமைப்புகள்', lTitleMs:'அறிக்கைத் தலைப்பு (மலாய்)', lTitleTa:'அறிக்கைத் தலைப்பு (தமிழ்)', lSession:'நடப்புக் கல்வியாண்டு', lSave:'அமைப்புகளைச் சேமி', saved:'சேமிக்கப்பட்டது.',
+ pLead:'நிர்வாகி கடவுச்சொல்லை மாற்றவும். குறைந்தது 8 எழுத்துகளைப் பயன்படுத்தவும்.', pCur:'தற்போதைய கடவுச்சொல்', pNew:'புதிய கடவுச்சொல்', pNew2:'புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்',
+ pBtn:'கடவுச்சொல்லை மாற்று', pDone:'கடவுச்சொல் வெற்றிகரமாக மாற்றப்பட்டது. அடுத்த முறை புதிய கடவுச்சொல்லைப் பயன்படுத்தவும்.',
+ pErrMatch:'புதிய கடவுச்சொற்கள் பொருந்தவில்லை.', pErrShort:'புதிய கடவுச்சொல் குறைந்தது 8 எழுத்துகள் இருக்க வேண்டும்.', pErrOld:'தற்போதைய கடவுச்சொல் தவறு.',
+ errLogo:'சின்னப் படம் செல்லாது அல்லது மிகப் பெரியது.', errGeneric:'பிழை: {x}'
+}};
+
+const SUBJ = {
+ BMSJK:{ms:'Bahasa Melayu',ta:'மலாய்மொழி'}, BM:{ms:'Bahasa Melayu',ta:'மலாய்மொழி'},
+ BISJK:{ms:'Bahasa Inggeris',ta:'ஆங்கிலம்'}, BI:{ms:'Bahasa Inggeris',ta:'ஆங்கிலம்'},
+ MM:{ms:'Matematik',ta:'கணிதம்'}, SAINS:{ms:'Sains',ta:'அறிவியல்'}, SN:{ms:'Sains',ta:'அறிவியல்'},
+ BT:{ms:'Bahasa Tamil',ta:'தமிழ்மொழி'}, SEJ:{ms:'Sejarah',ta:'வரலாறு'},
+ PMSJK:{ms:'Pendidikan Moral',ta:'நன்னெறிக் கல்வி'}, PM:{ms:'Pendidikan Moral',ta:'நன்னெறிக் கல்வி'},
+ RBT:{ms:'Reka Bentuk dan Teknologi',ta:'வடிவமைப்பும் தொழில்நுட்பமும்'},
+ PMZ:{ms:'Pendidikan Muzik',ta:'இசைக் கல்வி'}, PSV:{ms:'Pendidikan Seni Visual',ta:'காட்சிக் கலைக் கல்வி'},
+ PJPK:{ms:'Pendidikan Jasmani & Kesihatan',ta:'உடற்கல்வி & நலக்கல்வி'},
+ PJ:{ms:'Pendidikan Jasmani',ta:'உடற்கல்வி'}, PK:{ms:'Pendidikan Kesihatan',ta:'நலக்கல்வி'},
+ PI:{ms:'Pendidikan Islam',ta:'இஸ்லாமியக் கல்வி'}, TMK:{ms:'Teknologi Maklumat & Komunikasi',ta:'தகவல் தொடர்புத் தொழில்நுட்பம்'},
+ BC:{ms:'Bahasa Cina',ta:'சீனமொழி'}, BA:{ms:'Bahasa Arab',ta:'அரபுமொழி'}
+};
+const TP = {
+ 1:{ms:'Sangat Terhad',ta:'மிகக் குறைவு',dms:'Murid tahu perkara asas atau boleh melakukan kemahiran asas atau memberi respons terhadap perkara yang asas.',dta:'மாணவர் அடிப்படை விடயங்களை அறிந்துள்ளார் அல்லது அடிப்படைத் திறன்களைச் செய்ய இயலும்.'},
+ 2:{ms:'Terhad',ta:'குறைவு',dms:'Murid menunjukkan kefahaman dengan menukar bentuk komunikasi atau menjelaskan apa yang telah dipelajari.',dta:'கற்றவற்றை வேறு வடிவில் கூறியும் விளக்கியும் தனது புரிதலை வெளிப்படுத்துகிறார்.'},
+ 3:{ms:'Memuaskan',ta:'திருப்திகரம்',dms:'Murid menggunakan pengetahuan untuk melaksanakan sesuatu kemahiran pada suatu situasi.',dta:'கற்ற அறிவைப் பயன்படுத்தி ஒரு சூழலில் திறனைச் செயல்படுத்துகிறார்.'},
+ 4:{ms:'Baik',ta:'நன்று',dms:'Murid melaksanakan sesuatu kemahiran dengan beradab, iaitu mengikut prosedur atau secara sistematik.',dta:'திறனை முறையாகவும் படிநிலைப்படியும் நன்னெறியுடன் செயல்படுத்துகிறார்.'},
+ 5:{ms:'Sangat Baik',ta:'மிக நன்று',dms:'Murid melaksanakan kemahiran pada situasi baharu secara sistematik, tekal dan bersikap positif.',dta:'புதிய சூழலிலும் திறனை முறையாக, தொடர்ச்சியாக, நேர்மறை மனப்பான்மையுடன் செயல்படுத்துகிறார்.'},
+ 6:{ms:'Cemerlang',ta:'சிறப்பு',dms:'Murid menggunakan pengetahuan dan kemahiran pada situasi baharu secara sistematik, kreatif dan inovatif serta boleh dicontohi.',dta:'அறிவையும் திறனையும் புதிய சூழலில் ஆக்கத்திறனுடனும் புத்தாக்கத்துடனும் பயன்படுத்தி முன்மாதிரியாகத் திகழ்கிறார்.'}
+};
+const CLASS_TA = {SENTHAMIL:'செந்தமிழ்',ISAITHAMIL:'இசைத்தமிழ்',MUTHAMIL:'முத்தமிழ்',NATRAMIL:'நற்றமிழ்',NATTRAMIL:'நற்றமிழ்',PAINTHAMIL:'பைந்தமிழ்',PAINTAMIL:'பைந்தமிழ்',THIRUTHAMIL:'திருத்தமிழ்',ILANTHAMIL:'இளந்தமிழ்',VANTHAMIL:'வண்டமிழ்',THENTHAMIL:'தென்றமிழ்',THEENTHAMIL:'தீந்தமிழ்',ARUNTHAMIL:'அருந்தமிழ்',INTHAMIL:'இன்தமிழ்'};
+
+/* ============================ Utiliti ============================ */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const sess = {
+  get(k){ try{ return JSON.parse(sessionStorage.getItem(k)); }catch(e){ return null; } },
+  set(k, v){ try{ sessionStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+};
+const readJSON = id => { try{ return JSON.parse($('#'+id).textContent); }catch(e){ return null; } };
+const BASE = readJSON('ekad-config') || {};
+const DEFAULT_LOGO = ($('#ekad-logo').textContent || '').trim();
+const normId = s => String(s||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+let SET = store.get('ekad-settings', {});
+let lang = store.get('ekad-lang', 'ms');
+const t = (k, v={}) => { let s = (T[lang] && T[lang][k]) ?? T.ms[k] ?? k; for (const x in v) s = s.split('{'+x+'}').join(v[x]); return s; };
+const tpColor = n => `var(--tp${n})`;
+const fmtDate = (iso, time) => { if(!iso) return '—'; const d = new Date(iso); if (isNaN(d)) return String(iso);
+  const o = {day:'numeric', month:'short', year:'numeric'}; if (time){ o.hour='2-digit'; o.minute='2-digit'; }
+  return d.toLocaleString(lang==='ta' ? 'ta-MY' : 'ms-MY', o); };
+const spin = txt => `<span class="spin"></span><span>${esc(txt)}</span>`;
+
+/* ============================ API (Google Apps Script) ============================ */
+const API = String(window.EKAD_API || '').trim();
+const apiReady = () => /^https:\/\/script\.google(usercontent)?\.com\//.test(API) || /^https?:\/\/(localhost|127\.0\.0\.1)/.test(API);
+async function api(action, payload={}){
+  if (!apiReady()) throw {code:'noapi'};
+  let r;
+  try { r = await fetch(API, {method:'POST', body: JSON.stringify(Object.assign({action}, payload))}); }
+  catch(e){ throw {code: navigator.onLine === false ? 'net' : 'server'}; }
+  let j; try { j = await r.json(); } catch(e){ throw {code:'server'}; }
+  if (!j.ok) throw {code: j.error || 'server', wait: j.wait, msg: j.message};
+  return j;
+}
+function errText(e, ctx){
+  const c = e && e.code;
+  if (c === 'wrong') return ctx === 'admin' ? t('aErrWrong') : t('errWrong');
+  if (c === 'locked') return t('errLock', {s: e.wait || 60});
+  if (c === 'net') return t('errNet');
+  if (c === 'noapi') return t('errNoApi');
+  if (c === 'auth') return t('aErrAuth');
+  if (c === 'oldpw') return t('pErrOld');
+  if (c === 'short') return t('pErrShort');
+  if (c === 'name') return t('ackErrName');
+  if (c === 'rel') return t('ackErrRel');
+  if (c === 'confirm') return t('ackErrConfirm');
+  if (c === 'logo' || c === 'logoSize') return t('errLogo');
+  if (c === 'server') return t('errServer');
+  return t('errGeneric', {x: (e && (e.msg || e.code)) || e});
+}
+
+/* ============================ Tetapan & logo ============================ */
+function setLogo(src){ $$('.js-logo').forEach(img => { img.src = src; }); }
+function currentLogo(){ const l = store.get('ekad-logo', null); return (l && l.data) || DEFAULT_LOGO || 'icon-192.png'; }
+setLogo(currentLogo());
+async function refreshConfig(){
+  try{
+    const l = store.get('ekad-logo', null);
+    const j = await api('config', {logoVer: l ? l.ver : ''});
+    SET = j.settings || {}; store.set('ekad-settings', SET);
+    if (j.logo){ store.set('ekad-logo', {ver:j.logoVer, data:j.logo}); }
+    else if (!j.logoVer){ store.del('ekad-logo'); }
+    setLogo(currentLogo()); applyLang(true);
+  }catch(e){ /* luar talian: guna tetapan tersimpan */ }
+}
+
+/* ============================ Bahasa ============================ */
+function applyLang(light){
+  document.documentElement.lang = lang;
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $$('.js-school').forEach(el => el.textContent = (BASE.school||{}).ms || '');
+  $$('.js-school-alt').forEach(el => el.textContent = lang==='ta' ? ((BASE.school||{}).ms || '') : ((BASE.school||{}).ta || ''));
+  $$('.js-motto').forEach(el => el.textContent = (BASE.motto||{})[lang] || '');
+  $$('.js-updated').forEach(el => el.textContent = SET.updated ? `${t('updated')}: ${fmtDate(SET.updated)}` : '');
+  $('.js-year').textContent = SET.session || new Date().getFullYear();
+  renderKids();
+  if (light){ const h = $('#v-report .rep-head p'); const r = state.reports[state.sel]; if (h && r) h.textContent = (lang === 'ta' ? SET.title_ta : SET.title_ms) || ''; return; }
+  if (!$('#v-report').hidden && state.student) renderReport();
+  if (!$('#v-admin').hidden) renderAdmin();
+}
+$$('[data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; store.set('ekad-lang', lang); applyLang(); }));
+document.addEventListener('click', e => { const b = e.target.closest('[data-eye]'); if (b){ const i = document.getElementById(b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; } });
+
+/* ============================ Paparan ============================ */
+const state = {student:null, reports:[], sel:0, id:null, pw:null};
+function show(v){
+  ['login','report','admin'].forEach(x => { $('#v-'+x).hidden = x !== v; });
+  document.body.classList.toggle('acked', v === 'report' && !!(state.reports[state.sel] || {}).ack);
+  window.scrollTo(0,0);
+}
+function route(){
+  if (location.hash === '#admin'){ show('admin'); renderAdmin(); return; }
+  if (state.student){ show('report'); renderReport(); return; }
+  show('login');
+}
+window.addEventListener('hashchange', route);
+
+/* ============================ Log masuk ibu bapa ============================ */
+const icEl = $('#ic'), pwEl = $('#pw'), errEl = $('#login-err'), btn = $('#btn-login');
+icEl.addEventListener('input', () => {
+  const raw = icEl.value;
+  if (/^[\d\-\s]*$/.test(raw)){
+    const d = raw.replace(/\D/g,'').slice(0,12);
+    let f = d.slice(0,6); if (d.length>6) f += '-' + d.slice(6,8); if (d.length>8) f += '-' + d.slice(8);
+    icEl.value = f;
+    if (d.length === 12 && document.activeElement === icEl) pwEl.focus();
+  }
+});
+pwEl.addEventListener('input', () => { pwEl.value = pwEl.value.replace(/[^0-9A-Za-z]/g,'').slice(0,4); });
+function showErr(msg){ errEl.textContent = msg; errEl.hidden = false; }
+
+async function doLogin(idRaw, pw, remember, silent){
+  errEl.hidden = true;
+  const id = normId(idRaw); pw = String(pw||'').trim().toUpperCase();
+  if (!id || !pw){ if(!silent) showErr(t('errEmpty')); return false; }
+  if (/^\d+$/.test(id) && id.length !== 12){ if(!silent) showErr(t('errIc')); return false; }
+  if (pw.length !== 4){ if(!silent) showErr(t('errPw')); return false; }
+  btn.disabled = true; btn.innerHTML = spin(t('checking'));
+  let j = null;
+  try { j = await api('login', {ic:id, pw}); }
+  catch(e){ if (!silent) showErr(errText(e)); }
+  finally { btn.disabled = false; btn.innerHTML = `<span>${esc(t('loginBtn'))}</span>`; }
+  if (!j) return false;
+  state.student = j.student; state.reports = j.reports || []; state.sel = 0; state.id = id; state.pw = pw;
+  sess.set('ekad-s', {id, pw});
+  if (remember){
+    const r0 = state.reports[0] || {};
+    const kids = store.get('ekad-kids', []).filter(k => k.id !== id);
+    kids.unshift({id, pw, n:j.student.n, c:{ms:r0.cm, ta:r0.ct}}); store.set('ekad-kids', kids.slice(0,6));
+  }
+  icEl.value = ''; pwEl.value = '';
+  if (location.hash) history.replaceState(null,'',location.pathname);
+  show('report'); renderReport();
+  return true;
+}
+$('#f-login').addEventListener('submit', e => { e.preventDefault(); doLogin(icEl.value, pwEl.value, $('#remember').checked); });
+
+function renderKids(){
+  const kids = store.get('ekad-kids', []);
+  $('#kids').hidden = !kids.length;
+  $('#kids-list').innerHTML = kids.map((k,i) => `
+    <div class="kid"><button type="button" class="open" data-i="${i}">${esc(k.n)}<small>${esc((k.c||{})[lang]||'')}</small></button>
+    <button type="button" class="x" data-x="${i}" aria-label="${esc(t('remove'))}">×</button></div>`).join('');
+}
+$('#kids-list').addEventListener('click', e => {
+  const o = e.target.closest('[data-i]'), x = e.target.closest('[data-x]');
+  const kids = store.get('ekad-kids', []);
+  if (o){ const k = kids[+o.dataset.i]; if (k) doLogin(k.id, k.pw, true); }
+  if (x){ kids.splice(+x.dataset.x, 1); store.set('ekad-kids', kids); renderKids(); }
+});
+
+/* ============================ Kad kemajuan ============================ */
+function firstName(n){
+  const p = String(n||'').split(/\s+(A\/L|A\/P|S\/O|D\/O|BIN|BINTI)\s+/i)[0];
+  return p.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+}
+function maskId(id){ return /^\d{12}$/.test(id) ? `XXXXXX-XX-${id.slice(8)}` : String(id).replace(/.(?=.{4})/g, 'X'); }
+const relText = r => t('rel' + String(r||'').toUpperCase());
+
+function ackHTML(rep){
+  if (rep.ack){
+    return `<div class="card sec ack" id="ack">
+      <h3>${esc(t('ackTitle'))}</h3>
+      <div class="ack-ok"><span class="ic">✓</span><div><b>${esc(t('ackDone'))}</b>
+        ${esc(t('ackOn', {name: rep.ack.name, rel: relText(rep.ack.rel), d: fmtDate(rep.ack.date, true)}))}
+        <div class="no-print">${esc(t('ackNowPrint'))}<br><button class="btn btn-primary btn-sm" type="button" data-act="print" style="width:auto">🖨 ${esc(t('print'))}</button></div>
+      </div></div>
+    </div>`;
+  }
+  return `<div class="card sec ack" id="ack">
+    <h3>✍️ ${esc(t('ackTitle'))}</h3>
+    <p class="lead">${esc(t('ackLead'))}</p>
+    <form id="f-ack" novalidate>
+      <div class="row2">
+        <div><label class="f" for="a-name">${esc(t('ackName'))} *</label><div class="inp"><input class="sm" id="a-name" maxlength="80" autocomplete="name"></div></div>
+        <div><label class="f" for="a-rel">${esc(t('ackRel'))} *</label><div class="inp"><select id="a-rel"><option value="">${esc(t('choose'))}</option>${['BAPA','IBU','PENJAGA'].map(r=>`<option value="${r}">${esc(relText(r))}</option>`).join('')}</select></div></div>
+      </div>
+      <label class="f" for="a-phone">${esc(t('ackPhone'))}</label><div class="inp"><input class="sm" id="a-phone" inputmode="tel" maxlength="20" autocomplete="tel"></div>
+      <label class="f" for="a-note">${esc(t('ackNote'))}</label><div class="inp"><textarea id="a-note" maxlength="300"></textarea></div>
+      <label class="chk"><input type="checkbox" id="a-ok"><span>${esc(t('ackConfirm'))}</span></label>
+      <div class="err" id="ack-err" role="alert" hidden></div>
+      <button class="btn btn-primary" type="submit" id="a-btn">${esc(t('ackBtn'))}</button>
+    </form>
+  </div>`;
+}
+
+function renderReport(){
+  const r = state.reports[state.sel];
+  if (!r){ $('#v-report').innerHTML = `<div class="card sec">${esc(t('noData'))}</div>`; return; }
+  const st = state.student;
+  const subs = (r.s || []).map(([code, v]) => ({code, v: (v>=1 && v<=6) ? v : null, nm: (SUBJ[code]||{})[lang] || code}));
+  const vals = subs.filter(s => s.v).map(s => s.v);
+  const avg = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : 0;
+  const lvl = Math.min(6, Math.max(1, Math.round(avg) || 1));
+  const strengths = subs.filter(s => s.v >= 5).sort((a,b)=>b.v-a.v);
+  const focus = subs.filter(s => s.v && s.v <= 3).sort((a,b)=>a.v-b.v);
+  const dist = [1,2,3,4,5,6].map(n => vals.filter(v => v===n).length);
+  const maxD = Math.max(1, ...dist);
+  const fn = firstName(st.n);
+  const sumKey = avg >= 5.5 ? 'sum6' : avg >= 4.5 ? 'sum5' : avg >= 3.5 ? 'sum4' : avg >= 2.5 ? 'sum3' : 'sum2';
+  const cls = lang === 'ta' ? (r.ct || r.cm) : r.cm;
+  const gender = st.g === 'L' ? t('male') : st.g === 'P' ? t('female') : (st.g || '—');
+  const title = (lang === 'ta' ? SET.title_ta : SET.title_ms) || '';
+  const initials = fn.split(' ').map(w=>w[0]).join('').slice(0,2) || '★';
+  const avgTxt = avg ? avg.toFixed(1).replace('.', lang==='ms' ? ',' : '.') : '—';
+  const acked = !!r.ack;
+  document.body.classList.toggle('acked', acked);
+
+  $('#v-report').innerHTML = `
+  <div class="fade">
+    <div class="print-only ph"><img src="${esc(currentLogo())}" alt=""><div><b>${esc((BASE.school||{}).ms||'')}</b>${esc((BASE.school||{}).ta||'')}<br>${esc(t('appTitle'))} · ${esc(title)} · ${esc(t('session'))} ${esc(r.ses)}</div></div>
+    <div class="rep-head">
+      <div><h1>${esc(t('appTitle'))}</h1><p>${esc(title)}</p></div>
+      <div class="actions">
+        <button class="btn btn-ghost btn-sm ${acked?'':'btn-locked'}" type="button" data-act="print">${acked ? '🖨' : '🔒'} ${esc(acked ? t('print') : t('printLocked'))}</button>
+        <button class="btn btn-ghost btn-sm js-install" type="button" hidden>${esc(t('install'))}</button>
+        <button class="btn btn-y btn-sm" type="button" data-act="logout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>${esc(t('logout'))}</button>
+      </div>
+    </div>
+    ${state.reports.length > 1 ? `<div class="sespills">${state.reports.map((x,i)=>`<button type="button" data-ses="${i}" aria-pressed="${i===state.sel}">${esc(t('session'))} ${esc(x.ses)}</button>`).join('')}</div>` : ''}
+    <div class="grid">
+      <div>
+        <div class="card stu">
+          <div class="stu-top">
+            <div class="avatar">${esc(initials)}</div>
+            <h2>${esc(st.n)}</h2>
+            <span class="cls">${esc(t('year'))} ${esc(cls)}</span>
+          </div>
+          <dl class="meta">
+            <div><dt>${esc(t('ic'))}</dt><dd>${esc(maskId(state.id))}</dd></div>
+            <div><dt>${esc(t('cls'))}</dt><dd>${esc(cls)}</dd></div>
+            <div><dt>${esc(t('gender'))}</dt><dd>${esc(gender)}</dd></div>
+            <div><dt>${esc(t('session'))}</dt><dd>${esc(r.ses)}</dd></div>
+          </dl>
+        </div>
+        <div class="card overall">
+          <h3>${esc(t('overall'))}</h3>
+          <div class="ov">
+            <div class="ov-num">${avgTxt}<small>${esc(t('avgTP'))}</small></div>
+            <div class="bigstairs" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<span class="${n<=lvl?'on':''} ${n===lvl?'here':''}" style="height:${18+n*13.6}%;--c:${tpColor(n)}"></span>`).join('')}</div>
+          </div>
+          <span class="ov-lvl" style="background:${tpColor(lvl)}">TP${lvl} · ${esc(TP[lvl][lang])}</span>
+        </div>
+      </div>
+      <div>
+        <div class="card sec">
+          <h3>${esc(t('subjects'))} <small style="color:var(--muted);font-weight:600">· ${esc(t('subjCount',{n:subs.length}))}</small></h3>
+          <ul class="subj">${subs.map(s => `
+            <li><div class="nm"><b>${esc(s.nm)}</b><small>${esc(lang==='ta' ? ((SUBJ[s.code]||{}).ms||s.code) : s.code)}</small></div>
+              <div class="stairs" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i class="${s.v && n<=s.v?'on':''}" style="--c:${tpColor(s.v||1)}"></i>`).join('')}</div>
+              ${s.v ? `<span class="tp" style="--c:${tpColor(s.v)}"><b>TP${s.v}</b><small>${esc(TP[s.v][lang])}</small></span>` : `<span class="tp none"><b>—</b><small>${esc(t('noData'))}</small></span>`}
+            </li>`).join('')}
+          </ul>
+        </div>
+        <div class="two">
+          <div class="card sec"><h3>⭐ ${esc(t('strengths'))}</h3>
+            ${strengths.length ? `<div class="tags">${strengths.map(s=>`<span class="tag" style="--c:${tpColor(s.v)}">${esc(s.nm)} · TP${s.v}</span>`).join('')}</div>` : `<p class="empty">${esc(t('noStrength'))}</p>`}
+          </div>
+          <div class="card sec"><h3>🎯 ${esc(t('focus'))}</h3>
+            ${focus.length ? `<div class="tags">${focus.map(s=>`<span class="tag" style="--c:${tpColor(s.v)}">${esc(s.nm)} · TP${s.v}</span>`).join('')}</div>` : `<p class="empty">${esc(t('noFocus'))}</p>`}
+          </div>
+        </div>
+        <div class="two">
+          <div class="card sec"><h3>${esc(t('distTitle'))}</h3>
+            <div class="dist">${dist.map((c,i)=>`<div><span>TP${i+1}</span><span class="bar"><i style="width:${c/maxD*100}%;--c:${tpColor(i+1)}"></i></span><span class="n">${c}</span></div>`).join('')}</div>
+          </div>
+          <div class="card sec"><h3>${esc(t('summary'))}</h3>
+            <p class="sum">${esc(t(sumKey,{n:fn}))}</p>
+            <p class="note">${esc(t('autoNote'))}</p>
+          </div>
+        </div>
+        <div class="card sec"><h3>${esc(t('legend'))}</h3>
+          <ul class="legend">${[1,2,3,4,5,6].map(n=>`<li><span class="tp" style="--c:${tpColor(n)}"><b>TP${n}</b></span><p><b>${esc(TP[n][lang])}.</b> ${esc(lang==='ta'?TP[n].dta:TP[n].dms)}</p></li>`).join('')}</ul>
+        </div>
+        ${ackHTML(r)}
+        <div class="print-only sig"><div>${esc(t('sigTeacher'))}</div><div>${esc(t('ackPrintLine'))}${r.ack ? `<br><b>${esc(r.ack.name)}</b> (${esc(relText(r.ack.rel))}) · ${esc(fmtDate(r.ack.date, true))}` : ''}</div></div>
+      </div>
+    </div>
+  </div>`;
+  syncInstall();
+}
+
+$('#v-report').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]');
+  const sp = e.target.closest('[data-ses]');
+  if (sp){ state.sel = +sp.dataset.ses; renderReport(); return; }
+  if (!a) return;
+  if (a.dataset.act === 'print'){
+    if ((state.reports[state.sel] || {}).ack) window.print();
+    else { const k = $('#ack'); k.scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(() => { const n = $('#a-name'); if (n) n.focus({preventScroll:true}); }, 400); }
+  }
+  if (a.dataset.act === 'logout'){
+    state.student = null; state.reports = []; state.id = state.pw = null; sess.del('ekad-s');
+    document.body.classList.remove('acked'); show('login'); renderKids();
+  }
+});
+$('#v-report').addEventListener('submit', async e => {
+  if (e.target.id !== 'f-ack') return;
+  e.preventDefault();
+  const r = state.reports[state.sel];
+  const name = $('#a-name').value.trim(), rel = $('#a-rel').value, ok = $('#a-ok').checked;
+  const er = $('#ack-err'), b = $('#a-btn');
+  const fail = m => { er.textContent = m; er.hidden = false; };
+  er.hidden = true;
+  if (name.length < 3) return fail(t('ackErrName'));
+  if (!rel) return fail(t('ackErrRel'));
+  if (!ok) return fail(t('ackErrConfirm'));
+  b.disabled = true; b.innerHTML = spin(t('ackSending'));
+  try{
+    const j = await api('ack', {ic:state.id, pw:state.pw, ses:r.ses, name, rel, phone:$('#a-phone').value.trim(), note:$('#a-note').value.trim(), confirm:true});
+    r.ack = j.ack; renderReport(); $('#ack').scrollIntoView({block:'center'});
+  }catch(err){ fail(errText(err)); b.disabled = false; b.textContent = t('ackBtn'); }
+});
+
+/* ============================ Pemasangan (PWA) ============================ */
+let deferredPrompt = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const inFrame = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
+function syncInstall(){
+  $$('.js-install').forEach(b => { b.hidden = isStandalone() || inFrame; });
+  $$('.js-openfull').forEach(a => { a.hidden = !inFrame; a.href = location.href.split('#')[0]; });
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; syncInstall(); });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; syncInstall(); });
+document.addEventListener('click', async e => {
+  if (!e.target.closest('.js-install')) return;
+  if (deferredPrompt){ deferredPrompt.prompt(); try{ await deferredPrompt.userChoice; }catch(_){} deferredPrompt = null; syncInstall(); }
+  else $('#m-install').hidden = false;
+});
+$('#m-close').addEventListener('click', () => { $('#m-install').hidden = true; });
+$('#m-install').addEventListener('click', e => { if (e.target.id === 'm-install') $('#m-install').hidden = true; });
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+/* ============================ ADMIN ============================ */
+const A = {token: sess.get('ekad-adm'), rows:null, tab:'ack', filter:'all', q:'', cls:'', ses:'', classes:[], warn:[], logo:null, sheetUrl:'', busy:false, sure:null};
+const V = () => $('#v-admin');
+
+function renderAdmin(){
+  if (!A.token) return renderAdminLogin();
+  const tabs = [['ack','tabAck'],['data','tabData'],['logo','tabLogo'],['pw','tabPw']];
+  V().innerHTML = `<div class="fade">
+    <div class="rep-head">
+      <div><h1>${esc(t('aTitle'))}</h1><p>${esc((BASE.school||{}).ms||'')}</p></div>
+      <div class="actions">
+        ${A.sheetUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(A.sheetUrl)}" target="_blank" rel="noopener">📊 ${esc(t('openSheet'))}</a>` : ''}
+        <button class="btn btn-y btn-sm" type="button" data-a="logout">${esc(t('aLogout'))}</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${A.tab===k}">${esc(t(l))}</button>`).join('')}</div>
+    <div id="a-body"></div>
+  </div>`;
+  ({ack:tabAck, data:tabData, logo:tabLogo, pw:tabPw})[A.tab]();
+}
+function renderAdminLogin(msg){
+  V().innerHTML = `<div class="adm-login fade"><div class="card">
+    <img class="logo-big js-logo" src="${esc(currentLogo())}" alt="" style="margin:0 auto 6px;width:84px;height:84px">
+    <h2 style="text-align:center;margin:8px 0 4px">${esc(t('aTitle'))}</h2>
+    <p class="lead">${esc(t('aLoginLead'))}</p>
+    <form id="f-adm" novalidate autocomplete="off">
+      <label class="f" for="adm-id">${esc(t('aId'))}</label><div class="inp"><input class="sm" id="adm-id" autocapitalize="characters" autocomplete="username"></div>
+      <label class="f" for="adm-pw">${esc(t('aPw'))}</label><div class="inp"><input class="sm" id="adm-pw" type="password" autocomplete="current-password">
+        <button type="button" class="eye" data-eye="adm-pw" aria-label="Tunjuk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="err" id="adm-err" role="alert" ${msg ? '' : 'hidden'}>${esc(msg||'')}</div>
+      <button class="btn btn-primary" type="submit" id="adm-btn">${esc(t('aLoginBtn'))}</button>
+    </form>
+    <p style="text-align:center;margin:14px 0 0"><a href="#" data-a="back" class="muted">← ${esc(t('back'))}</a></p>
+  </div></div>`;
+}
+function adminFail(e){
+  if (e && e.code === 'auth'){ A.token = null; sess.del('ekad-adm'); renderAdminLogin(t('aErrAuth')); return true; }
+  return false;
+}
+V().addEventListener('submit', async e => {
+  e.preventDefault();
+  if (e.target.id === 'f-adm'){
+    const b = $('#adm-btn'), er = $('#adm-err');
+    er.hidden = true; b.disabled = true; b.innerHTML = spin(t('checking'));
+    try{
+      const j = await api('adminLogin', {id:$('#adm-id').value, pw:$('#adm-pw').value});
+      A.token = j.token; sess.set('ekad-adm', j.token); A.rows = null; A.tab = 'ack'; renderAdmin();
+    }catch(err){ er.textContent = errText(err, 'admin'); er.hidden = false; b.disabled = false; b.textContent = t('aLoginBtn'); }
+  }
+  if (e.target.id === 'f-pw') changePw();
+  if (e.target.id === 'f-set') saveSettings();
+});
+V().addEventListener('click', async e => {
+  const tb = e.target.closest('[data-tab]'); if (tb){ A.tab = tb.dataset.tab; renderAdmin(); return; }
+  const a = e.target.closest('[data-a]'); if (!a) return;
+  const act = a.dataset.a;
+  if (act === 'back'){ e.preventDefault(); history.replaceState(null,'',location.pathname); route(); }
+  if (act === 'logout'){ api('adminLogout', {token:A.token}).catch(()=>{}); A.token = null; A.rows = null; sess.del('ekad-adm'); history.replaceState(null,'',location.pathname); route(); }
+  if (act === 'refresh'){ A.rows = null; tabAck(); }
+  if (act === 'csv') exportCsv();
+  if (act === 'filter'){ A.filter = a.dataset.v; drawList(); }
+  if (act === 'del'){
+    const key = a.dataset.k;
+    if (A.sure !== key){ A.sure = key; a.textContent = t('resetSure'); return; }
+    A.sure = null; a.disabled = true;
+    const [ses, ic] = key.split('|');
+    try{ await api('adminDeleteAck', {token:A.token, ses, ic}); const row = A.rows.find(r => r.ses===ses && r.ic===ic); if (row) row.ack = null; drawAck(); }
+    catch(err){ if (!adminFail(err)) alertBox(errText(err)); }
+  }
+  if (act === 'upload') uploadData();
+  if (act === 'savelogo') saveLogo();
+});
+function alertBox(msg, ok){ const o = $('#a-msg'); if (o){ o.className = ok ? 'ok' : 'err'; o.textContent = msg; o.hidden = false; } }
+
+/* ----- Tab: Pengesahan ----- */
+async function tabAck(){
+  const body = $('#a-body');
+  if (!A.rows){
+    body.innerHTML = `<div class="card sec"><span class="muted">${esc(t('loading'))}</span></div>`;
+    try{ const j = await api('adminStats', {token:A.token}); A.rows = j.rows || []; A.sheetUrl = j.sheetUrl || ''; if (j.settings) { SET = Object.assign({}, SET, j.settings); store.set('ekad-settings', SET); } }
+    catch(err){ if (!adminFail(err)) body.innerHTML = `<div class="err">${esc(errText(err))}</div>`; return; }
+    if (A.tab !== 'ack') return;
+    return renderAdmin();
+  }
+  drawAck();
+}
+function sessions(){ return [...new Set(A.rows.map(r => r.ses))].sort().reverse(); }
+function drawAck(){
+  const body = $('#a-body'); if (!body) return;
+  const ss = sessions();
+  if (!ss.length){ body.innerHTML = `<div class="card sec"><p class="empty">${esc(t('noSession'))}</p></div>`; return; }
+  if (!ss.includes(A.ses)) A.ses = ss[0];
+  const rows = A.rows.filter(r => r.ses === A.ses);
+  const nA = rows.filter(r => r.ack).length, nV = rows.filter(r => r.views > 0 || r.ack).length, n = rows.length;
+  const pc = x => n ? Math.round(x / n * 100) : 0;
+  const byCls = {};
+  rows.forEach(r => { const k = r.cm; (byCls[k] = byCls[k] || {k, y:+r.y||0, ct:r.ct, n:0, a:0}); byCls[k].n++; if (r.ack) byCls[k].a++; });
+  const clsList = Object.values(byCls).sort((a,b) => a.y - b.y || a.k.localeCompare(b.k));
+  body.innerHTML = `
+    <div class="toolbar">
+      <select id="f-ses" aria-label="${esc(t('session'))}">${ss.map(s=>`<option ${s===A.ses?'selected':''}>${esc(s)}</option>`).join('')}</select>
+      <button class="btn btn-ghost btn-sm" type="button" data-a="refresh">↻ ${esc(t('refresh'))}</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-a="csv">⬇ ${esc(t('exportCsv'))}</button>
+    </div>
+    <div class="tiles">
+      <div class="card tile"><b>${n}</b><span>${esc(t('stTotal'))}</span></div>
+      <div class="card tile"><b>${nA}<span class="pc">${pc(nA)}%</span></b><span>${esc(t('stAck'))}</span><div class="prog"><i style="width:${pc(nA)}%"></i></div></div>
+      <div class="card tile"><b>${n - nA}</b><span>${esc(t('stNo'))}</span></div>
+      <div class="card tile"><b>${nV}</b><span>${esc(t('stViewed'))}</span></div>
+    </div>
+    <div class="card sec"><h3>${esc(t('byClass'))}</h3>
+      ${clsList.map(c => `<div class="cls-row"><span><b>${esc(lang==='ta' ? c.ct : c.k)}</b></span><span class="n">${c.a}/${c.n}</span><div class="prog"><i style="width:${c.n ? c.a/c.n*100 : 0}%"></i></div></div>`).join('')}
+    </div>
+    <div class="card sec"><h3>${esc(t('listTitle'))}</h3>
+      <div class="toolbar">
+        <input id="f-q" type="search" placeholder="${esc(t('search'))}" value="${esc(A.q)}">
+        <select id="f-cls"><option value="">${esc(t('allClasses'))}</option>${clsList.map(c=>`<option value="${esc(c.k)}" ${A.cls===c.k?'selected':''}>${esc(lang==='ta' ? c.ct : c.k)}</option>`).join('')}</select>
+        <div class="seg">${[['all','fAll'],['ack','fAck'],['no','fNo']].map(([v,l])=>`<button type="button" data-a="filter" data-v="${v}" aria-pressed="${A.filter===v}">${esc(t(l))}</button>`).join('')}</div>
+      </div>
+      <div class="plist" id="plist"></div>
+    </div>`;
+  $('#f-ses').addEventListener('change', e => { A.ses = e.target.value; drawAck(); });
+  $('#f-q').addEventListener('input', e => { A.q = e.target.value; drawList(); });
+  $('#f-cls').addEventListener('change', e => { A.cls = e.target.value; drawList(); });
+  drawList();
+}
+function filteredRows(){
+  const q = A.q.trim().toLowerCase();
+  return A.rows.filter(r => r.ses === A.ses)
+    .filter(r => !A.cls || r.cm === A.cls)
+    .filter(r => A.filter === 'all' || (A.filter === 'ack' ? r.ack : !r.ack))
+    .filter(r => !q || r.n.toLowerCase().includes(q) || (r.ack && r.ack.name.toLowerCase().includes(q)) || r.ic.endsWith(q))
+    .sort((a,b) => (+a.y - +b.y) || a.cm.localeCompare(b.cm) || a.n.localeCompare(b.n));
+}
+function drawList(){
+  $$('.seg [data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === A.filter)));
+  const list = filteredRows(), box = $('#plist'); if (!box) return;
+  if (!list.length){ box.innerHTML = `<p class="empty">${esc(t('none'))}</p>`; return; }
+  box.innerHTML = list.map(r => {
+    const st = r.ack ? `<span class="badge b-ok">✓ ${esc(t('statusAck'))}</span>` : r.views ? `<span class="badge b-view">${esc(t('statusView'))}</span>` : `<span class="badge b-no">${esc(t('statusNone'))}</span>`;
+    return `<div class="prow">
+      <div class="who"><b>${esc(r.n)}</b><small>${esc(lang==='ta' ? r.ct : r.cm)} · ${esc(maskId(r.ic))}</small></div>
+      <div>${st}<br><small>${esc(t('views',{n:r.views}))}${r.last ? ' · ' + esc(fmtDate(r.last)) : ''}</small></div>
+      <div class="pp">${r.ack ? `<b>${esc(r.ack.name)}</b> <small>(${esc(relText(r.ack.rel))})</small><br><small>${esc(fmtDate(r.ack.date, true))}${r.ack.phone ? ' · ☎ ' + esc(r.ack.phone) : ''}</small>` : '<small>—</small>'}</div>
+      <div class="dt">${r.ack ? `<button class="linkbtn" type="button" data-a="del" data-k="${esc(r.ses+'|'+r.ic)}">${esc(t('resetAck'))}</button>` : ''}</div>
+      ${r.ack && r.ack.note ? `<div class="note-t">💬 ${esc(r.ack.note)}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+function exportCsv(){
+  const head = ['Sesi','Kelas','Nama Murid','No MyKid (4 akhir)','Status','Kali Dilihat','Nama Penjaga','Hubungan','No Telefon','Tarikh Pengesahan','Ulasan'];
+  const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+  const lines = [head.map(q).join(',')].concat(filteredRows().map(r => [r.ses, r.cm, r.n, r.ic.slice(-4), r.ack ? 'Disahkan' : (r.views ? 'Dilihat' : 'Belum dilihat'), r.views,
+    r.ack ? r.ack.name : '', r.ack ? r.ack.rel : '', r.ack ? r.ack.phone : '', r.ack ? fmtDate(r.ack.date, true) : '', r.ack ? r.ack.note : ''].map(q).join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv'}));
+  a.download = `Pengesahan_PBD_${A.ses}.csv`; document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ----- Tab: Data PBD ----- */
+function titleCase(s){ return String(s).toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); }
+function classFromName(fname){
+  const u = fname.toUpperCase();
+  const m = u.match(/TAHUN_[A-Z]+_(\d)_+([A-Z]+)/) || u.match(/TAHUN[\s_-]*(\d)[\s_-]+([A-Z]+)/) || u.match(/(\d)[\s_-]+([A-Z]{3,})/);
+  return m ? {y:m[1], key:m[2]} : {y:'', key:''};
+}
+const cellText = c => String(c ?? '').replace(/\s+/g,' ').trim();
+function rowsToClass(rows, fname){
+  const hi = rows.findIndex(r => r.some(c => /^nama$/i.test(cellText(c))));
+  if (hi < 0) throw new Error('header');
+  const head = rows[hi].map(cellText);
+  const iN = head.findIndex(h => /^nama$/i.test(h));
+  const iI = head.findIndex(h => /mykid|pengenalan|\bic\b|no\.?\s*kp/i.test(h));
+  const iG = head.findIndex(h => /jantina/i.test(h));
+  const start = Math.max(iN, iI, iG) + 1;
+  const subjIdx = []; for (let i = start; i < head.length; i++) if (head[i]) subjIdx.push(i);
+  const students = []; let noIc = 0;
+  for (const r of rows.slice(hi+1)){
+    const n = cellText(r[iN]); if (!n) continue;
+    const id = normId(r[iI]); if (!id){ noIc++; continue; }
+    const g = cellText(r[iG]).toUpperCase().slice(0,1);
+    const s = subjIdx.map(i => { const m = cellText(r[i]).match(/(\d)/); const v = m ? +m[1] : null; return [head[i].toUpperCase(), v>=1 && v<=6 ? v : null]; });
+    students.push({n, id, g, s});
+  }
+  const {y, key} = classFromName(fname);
+  return {file:fname, y, cm: y && key ? `${y} ${titleCase(key)}` : fname.replace(/\.[^.]+$/,''), ct: y && key ? `${y} ${CLASS_TA[key] || titleCase(key)}` : '', subj: subjIdx.map(i=>head[i].toUpperCase()), students, noIc};
+}
+let xlsxLoading = null;
+function loadXLSX(){
+  if (window.XLSX) return Promise.resolve();
+  if (!xlsxLoading) xlsxLoading = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  return xlsxLoading;
+}
+async function parseFile(file){
+  const buf = await file.arrayBuffer();
+  const head = new TextDecoder().decode(buf.slice(0, 2048)).trim().toLowerCase();
+  let rows;
+  if (head.startsWith('<') || head.includes('<table')){
+    const doc = new DOMParser().parseFromString(new TextDecoder().decode(buf), 'text/html');
+    const tb = doc.querySelector('table'); if (!tb) throw new Error('table');
+    rows = [...tb.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('th,td')].map(c => c.textContent));
+  } else {
+    await loadXLSX();
+    const wb = XLSX.read(buf, {type:'array'});
+    rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, raw:false, defval:''});
+  }
+  return rowsToClass(rows, file.name);
+}
+function tabData(){
+  const body = $('#a-body');
+  const ses = A.dataSes || SET.session || String(new Date().getFullYear());
+  body.innerHTML = `<div class="card sec">
+    <h3>${esc(t('tabData'))}</h3>
+    <p class="muted" style="margin:0 0 12px">${esc(t('dLead'))}</p>
+    <div class="fld" style="grid-template-columns:160px 1fr">
+      <label><span>${esc(t('dSes'))}</span><input id="d-ses" inputmode="numeric" maxlength="4" value="${esc(ses)}"></label>
+    </div>
+    <label class="drop" style="margin-top:14px"><span>${esc(t('dPick'))}</span><input type="file" id="d-files" multiple accept=".xls,.xlsx,.html,.htm,.csv"></label>
+    <div id="d-parsed"></div>
+    <div id="a-msg" hidden></div>
+    <button class="btn btn-primary" type="button" data-a="upload" id="d-btn" style="max-width:340px" ${A.classes.length ? '' : 'disabled'}>${esc(t('dUpload'))}</button>
+  </div>`;
+  $('#d-ses').addEventListener('input', e => { A.dataSes = e.target.value.replace(/\D/g,'').slice(0,4); });
+  $('#d-files').addEventListener('change', async e => {
+    A.classes = []; A.warn = [];
+    for (const f of e.target.files){ try { A.classes.push(await parseFile(f)); } catch(err){ A.warn.push(t('gBad', {x:f.name})); } }
+    A.classes.sort((a,b) => (+a.y||9) - (+b.y||9));
+    drawParsed(); $('#d-btn').disabled = !A.classes.length;
+  });
+  drawParsed();
+}
+function drawParsed(){
+  const box = $('#d-parsed'); if (!box) return;
+  if (!A.classes.length && !A.warn.length){ box.innerHTML = ''; return; }
+  const total = A.classes.reduce((a,c)=>a+c.students.length,0);
+  const seen = {}, dups = [];
+  A.classes.forEach(c => c.students.forEach(s => { if (seen[s.id]) dups.push(s.n); seen[s.id] = 1; }));
+  const noIc = A.classes.reduce((a,c)=>a+c.noIc,0);
+  box.innerHTML = `<div class="scroll"><table class="t"><thead><tr><th>${esc(t('colFile'))}</th><th>${esc(t('colClsMs'))}</th><th>${esc(t('colClsTa'))}</th><th>${esc(t('colN'))}</th><th>${esc(t('colSubj'))}</th></tr></thead><tbody>
+    ${A.classes.map((c,i)=>`<tr><td style="max-width:170px;word-break:break-all;font-size:12px">${esc(c.file)}</td><td><input data-c="${i}" data-k="cm" value="${esc(c.cm)}"></td><td><input data-c="${i}" data-k="ct" value="${esc(c.ct)}"></td><td><b>${c.students.length}</b></td><td style="font-size:12px">${esc(c.subj.join(', '))}</td></tr>`).join('')}
+  </tbody></table></div>
+  ${A.classes.length ? `<div class="ok">${esc(t('gTotal',{n:total,c:A.classes.length}))}</div>` : ''}
+  ${dups.length ? `<div class="warn">${esc(t('gDup',{x:dups.join(', ')}))}</div>` : ''}
+  ${noIc ? `<div class="warn">${esc(t('gNoIc',{n:noIc}))}</div>` : ''}
+  ${A.warn.map(w=>`<div class="warn">${esc(w)}</div>`).join('')}`;
+  box.querySelectorAll('input[data-c]').forEach(inp => inp.addEventListener('input', e => { A.classes[+e.target.dataset.c][e.target.dataset.k] = e.target.value; }));
+}
+async function uploadData(){
+  const ses = ($('#d-ses').value || '').trim();
+  if (!/^\d{4}$/.test(ses)) return alertBox(t('errGeneric', {x: t('dSes')}));
+  const b = $('#d-btn'); b.disabled = true; b.innerHTML = spin(t('dUploading'));
+  try{
+    const classes = A.classes.map(c => ({y:c.y, cm:c.cm, ct:c.ct || c.cm, students:c.students}));
+    const j = await api('adminUpload', {token:A.token, ses, classes});
+    A.classes = []; A.rows = null; A.ses = ses;
+    drawParsed(); alertBox(t('dDone', {n:j.count, s:j.ses}), true);
+    refreshConfig();
+  }catch(err){ if (!adminFail(err)) alertBox(errText(err)); }
+  finally { if ($('#d-btn')){ b.disabled = !A.classes.length; b.textContent = t('dUpload'); } }
+}
+
+/* ----- Tab: Logo & Tetapan ----- */
+function loadImg(src){ return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
+function drawIcon(img, size, scale, bg, type='image/png', q){
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+  if (bg){ x.fillStyle = bg; x.fillRect(0,0,size,size); }
+  const s = Math.min(size*scale/img.width, size*scale/img.height);
+  x.drawImage(img, (size-img.width*s)/2, (size-img.height*s)/2, img.width*s, img.height*s);
+  return c.toDataURL(type, q);
+}
+function compactLogo(img){
+  for (const [size, q] of [[320,.9],[280,.85],[240,.8],[200,.75],[160,.7]]){
+    let d = drawIcon(img, size, 1, null, 'image/webp', q);
+    if (!d.startsWith('data:image/webp')) d = drawIcon(img, size, 1, '#ffffff', 'image/jpeg', q);
+    if (d.length < 45000) return d;
+  }
+  return null;
+}
+function tabLogo(){
+  const body = $('#a-body');
+  body.innerHTML = `<div class="two">
+    <div class="card sec"><h3>${esc(t('lLogo'))}</h3>
+      <p class="muted" style="margin:0 0 12px">${esc(t('lLogoLead'))}</p>
+      <div class="logo-prev"><img id="l-prev" src="${esc(A.logo ? A.logo.data : currentLogo())}" alt=""></div>
+      <label class="drop" style="margin-top:12px"><span>${esc(t('lPick'))}</span><input type="file" id="l-file" accept="image/*"></label>
+      <div id="a-msg" hidden></div>
+      <button class="btn btn-primary" type="button" data-a="savelogo" id="l-btn" ${A.logo ? '' : 'disabled'}>${esc(t('lSaveLogo'))}</button>
+      <div id="l-icons"></div>
+    </div>
+    <div class="card sec"><h3>${esc(t('lSettings'))}</h3>
+      <form id="f-set" novalidate>
+        <label class="f" for="s-tms">${esc(t('lTitleMs'))}</label><div class="inp"><input class="sm" id="s-tms" value="${esc(SET.title_ms||'')}"></div>
+        <label class="f" for="s-tta">${esc(t('lTitleTa'))}</label><div class="inp"><input class="sm" id="s-tta" value="${esc(SET.title_ta||'')}"></div>
+        <label class="f" for="s-ses">${esc(t('lSession'))}</label><div class="inp"><input class="sm" id="s-ses" inputmode="numeric" maxlength="4" value="${esc(SET.session||'')}"></div>
+        <div id="s-msg" hidden></div>
+        <button class="btn btn-primary" type="submit" id="s-btn">${esc(t('lSave'))}</button>
+      </form>
+    </div>
+  </div>`;
+  $('#l-file').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try{
+      const img = await loadImg(URL.createObjectURL(f));
+      const data = compactLogo(img); if (!data) throw 0;
+      A.logo = {img, data}; $('#l-prev').src = data; $('#l-btn').disabled = false;
+    }catch(_){ alertBox(t('errLogo')); }
+  });
+}
+async function saveLogo(){
+  if (!A.logo) return;
+  const b = $('#l-btn'); b.disabled = true; b.innerHTML = spin(t('dUploading'));
+  try{
+    await api('adminLogo', {token:A.token, logo:A.logo.data});
+    store.del('ekad-logo'); await refreshConfig();
+    alertBox(t('saved'), true);
+    const box = $('#l-icons');
+    box.innerHTML = `<p class="muted" style="margin-top:14px">${esc(t('lIcons'))}</p><div class="dl"></div>`;
+    [['icon-192.png',192,.92],['icon-512.png',512,.92],['icon-maskable-512.png',512,.7]].forEach(([n,s,sc]) => {
+      const a = document.createElement('a'); a.className = 'btn btn-ghost btn-sm'; a.download = n; a.href = drawIcon(A.logo.img, s, sc, '#ffffff'); a.textContent = '⬇ ' + n; box.lastChild.appendChild(a);
+    });
+  }catch(err){ if (!adminFail(err)) alertBox(errText(err)); }
+  finally { b.disabled = false; b.textContent = t('lSaveLogo'); }
+}
+async function saveSettings(){
+  const b = $('#s-btn'), m = $('#s-msg');
+  const o = {title_ms:$('#s-tms').value.trim(), title_ta:$('#s-tta').value.trim(), session:$('#s-ses').value.trim()};
+  b.disabled = true;
+  try{ await api('adminSettings', Object.assign({token:A.token}, o)); await refreshConfig(); m.className = 'ok'; m.textContent = t('saved'); }
+  catch(err){ if (adminFail(err)) return; m.className = 'err'; m.textContent = errText(err); }
+  m.hidden = false; b.disabled = false;
+}
+
+/* ----- Tab: Kata laluan ----- */
+function tabPw(){
+  const eye = id => `<button type="button" class="eye" data-eye="${id}" aria-label="Tunjuk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>`;
+  $('#a-body').innerHTML = `<div class="card sec pwbox"><h3>${esc(t('tabPw'))}</h3>
+    <p class="muted" style="margin:0 0 6px">${esc(t('pLead'))}</p>
+    <form id="f-pw" novalidate autocomplete="off">
+      <label class="f" for="p-old">${esc(t('pCur'))}</label><div class="inp"><input class="sm" id="p-old" type="password" autocomplete="current-password">${eye('p-old')}</div>
+      <label class="f" for="p-new">${esc(t('pNew'))}</label><div class="inp"><input class="sm" id="p-new" type="password" autocomplete="new-password">${eye('p-new')}</div>
+      <label class="f" for="p-new2">${esc(t('pNew2'))}</label><div class="inp"><input class="sm" id="p-new2" type="password" autocomplete="new-password">${eye('p-new2')}</div>
+      <div id="p-msg" hidden></div>
+      <button class="btn btn-primary" type="submit" id="p-btn">${esc(t('pBtn'))}</button>
+    </form></div>`;
+}
+async function changePw(){
+  const m = $('#p-msg'), b = $('#p-btn');
+  const say = (txt, ok) => { m.className = ok ? 'ok' : 'err'; m.textContent = txt; m.hidden = false; };
+  const old = $('#p-old').value, neu = $('#p-new').value, neu2 = $('#p-new2').value;
+  if (neu.length < 8) return say(t('pErrShort'));
+  if (neu !== neu2) return say(t('pErrMatch'));
+  b.disabled = true; b.innerHTML = spin(t('checking'));
+  try{ await api('adminPassword', {token:A.token, old, neu}); say(t('pDone'), true); $('#f-pw').reset(); }
+  catch(err){ if (!adminFail(err)) say(errText(err)); }
+  finally { if ($('#p-btn')){ b.disabled = false; b.textContent = t('pBtn'); } }
+}
+
+/* ============================ Mula ============================ */
+applyLang();
+syncInstall();
+refreshConfig();
+(async () => {
+  const s = sess.get('ekad-s');
+  if (s && location.hash !== '#admin'){ if (await doLogin(s.id, s.pw, false, true)) return; }
+  route();
+})();
+})();
+</script>
+</body>
+</html>
